@@ -1,0 +1,489 @@
+{
+	"info": {
+		"_postman_id": "cd619a1e-d6b8-472f-b26a-8154990599d0",
+		"name": "Sistema-Chamado-Comunitario",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31791802"
+	},
+	"item": [
+		{
+			"name": "Usuario",
+			"item": [
+				{
+					"name": "salvar",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"João Silva\",\n    \"email\": \"joao.silva@email.com\",\n    \"senha\": \"Senha123!\",\n    \"confirmarSenha\": \"Senha123!\",\n    \"endereco\": {\n      \"rua\": \"Av. Ceara\",\n      \"numero\": \"1000\",\n      \"complemento\": \"Apto 101\",\n      \"bairro\": \"Bela Vista\",\n      \"cidade\": \"Fortaleza\",\n      \"estado\": \"CE\",\n      \"cep\": \"01310-100\"\n    },\n    \"telefones\": [\n      {\n        \"ddd\": \"85\",\n        \"numero\": \"999999999\",\n        \"tipoTelefone\": \"CELULAR\"\n      }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/usuarios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"usuarios"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "listar",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/usuarios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"usuarios"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "obter usuario",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/usuarios/68d7492bc9fa3c729d2afaab",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"usuarios",
+								"68d7492bc9fa3c729d2afaab"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "atualizar usuario",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": \"68c4cdc1e0b991697e5c2e9d\",\n    \"nome\": \"João Silva\",\n    \"email\": \"joao.silva@email.com\",\n    \"endereco\": {\n        \"rua\": \"Av. Ceara\",\n        \"numero\": \"1000\",\n        \"complemento\": \"Apto 101\",\n        \"bairro\": \"Bela Vista\",\n        \"cidade\": \"Fortaleza\",\n        \"estado\": \"CE\",\n        \"cep\": \"01310-100\"\n    },\n    \"telefones\": [\n        {\n            \"ddd\": \"85\",\n            \"numero\": \"999999998\",\n            \"tipoTelefone\": \"CELULAR\"\n        }\n    ],\n    \"perfis\": [\n        \"ROLE_CIDADAO\"\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/usuarios/68c4cdc1e0b991697e5c2e9d",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"usuarios",
+								"68c4cdc1e0b991697e5c2e9d"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Autenticação",
+			"item": [
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"joao.silva@email.com\",\n    \"senha\": \"Senha123!\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "refresh-token",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"refreshToken\": \"9fe51692-af5d-4cd9-8f4a-b50ca21e5a4b\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/auth/refresh-token",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"auth",
+								"refresh-token"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Chamado",
+			"item": [
+				{
+					"name": "criar chamado",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titulo\": \"Problema na iluminação da praça\",\n  \"descricao\": \"O poste de luz próximo ao parquinho está apagado há vários dias e causa insegurança à noite.\",\n  \"usuarioId\": \"68d7492bc9fa3c729d2afaab\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8083/api/chamados",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"chamados"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "listar chamados por usuario",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titulo\": \"Problema na iluminação da praça\",\n  \"descricao\": \"O poste de luz próximo ao parquinho está apagado há vários dias e causa insegurança à noite.\",\n  \"usuarioId\": \"68d7492bc9fa3c729d2afaab\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8083/api/chamados/68d7492bc9fa3c729d2afaab",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"chamados",
+								"68d7492bc9fa3c729d2afaab"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Gateway",
+			"item": [
+				{
+					"name": "Usuario",
+					"item": [
+						{
+							"name": "salvar",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"nome\": \"João Silva\",\n    \"email\": \"joao.silva@email.com\",\n    \"senha\": \"Senha123!\",\n    \"confirmarSenha\": \"Senha123!\",\n    \"endereco\": {\n      \"rua\": \"Av. Ceara\",\n      \"numero\": \"1000\",\n      \"complemento\": \"Apto 101\",\n      \"bairro\": \"Bela Vista\",\n      \"cidade\": \"Fortaleza\",\n      \"estado\": \"CE\",\n      \"cep\": \"01310-100\"\n    },\n    \"telefones\": [\n      {\n        \"ddd\": \"85\",\n        \"numero\": \"999999999\",\n        \"tipoTelefone\": \"CELULAR\"\n      }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/usuarios",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"usuarios"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "listar",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/usuarios",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"usuarios"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "obter usuario",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/usuarios/68d7492bc9fa3c729d2afaab",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"usuarios",
+										"68d7492bc9fa3c729d2afaab"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "atualizar usuario",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"id\": \"68c4cdc1e0b991697e5c2e9d\",\n    \"nome\": \"João Silva\",\n    \"email\": \"joao.silva@email.com\",\n    \"endereco\": {\n        \"rua\": \"Av. Ceara\",\n        \"numero\": \"1000\",\n        \"complemento\": \"Apto 101\",\n        \"bairro\": \"Bela Vista\",\n        \"cidade\": \"Fortaleza\",\n        \"estado\": \"CE\",\n        \"cep\": \"01310-100\"\n    },\n    \"telefones\": [\n        {\n            \"ddd\": \"85\",\n            \"numero\": \"999999998\",\n            \"tipoTelefone\": \"CELULAR\"\n        }\n    ],\n    \"perfis\": [\n        \"ROLE_CIDADAO\"\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/usuarios/68c4cdc1e0b991697e5c2e9d",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"usuarios",
+										"68c4cdc1e0b991697e5c2e9d"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Autenticação",
+					"item": [
+						{
+							"name": "login",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"joao.silva@email.com\",\n    \"senha\": \"Senha123!\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/auth/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "refresh-token",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"refreshToken\": \"9fe51692-af5d-4cd9-8f4a-b50ca21e5a4b\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/auth/refresh-token",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"auth",
+										"refresh-token"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Chamado",
+					"item": [
+						{
+							"name": "criar chamado",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"titulo\": \"Problema na iluminação da praça\",\n  \"descricao\": \"O poste de luz próximo ao parquinho está apagado há vários dias e causa insegurança à noite.\",\n  \"usuarioId\": \"68d7492bc9fa3c729d2afaab\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/chamados",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"chamados"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "listar chamados por usuario",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"titulo\": \"Problema na iluminação da praça\",\n  \"descricao\": \"O poste de luz próximo ao parquinho está apagado há vários dias e causa insegurança à noite.\",\n  \"usuarioId\": \"68d7492bc9fa3c729d2afaab\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/chamados/68d7492bc9fa3c729d2afaab",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"chamados",
+										"68d7492bc9fa3c729d2afaab"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	]
+}
